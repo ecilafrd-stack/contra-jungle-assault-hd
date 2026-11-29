@@ -982,3 +982,353 @@ body {
     font-size: 9px;
   }
 }
+
+/* ==================== 5.2s OPERATION GALUGA OPENING INTRO ==================== */
+.intro-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  overflow: hidden;
+  background: #04070e;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: introFadeOut 0.45s ease-in 4.75s forwards;
+}
+
+@keyframes introFadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.intro-bg {
+  position: absolute;
+  inset: -4%;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.46) contrast(1.18) saturate(1.2);
+  animation: introBgZoom 5.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes introBgZoom {
+  0% { transform: scale(1.22); filter: brightness(0.18) contrast(1.3); }
+  20% { filter: brightness(0.5) contrast(1.18) saturate(1.25); }
+  100% { transform: scale(1.04); filter: brightness(0.42) contrast(1.15); }
+}
+
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 53, 72, 0.14) 0%, rgba(4, 8, 16, 0.86) 78%),
+    linear-gradient(180deg, rgba(4, 8, 16, 0.85) 0%, rgba(4, 8, 16, 0.08) 28%, rgba(4, 8, 16, 0.08) 72%, rgba(4, 8, 16, 0.92) 100%);
+}
+
+.intro-speedlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -14deg,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 26px,
+    rgba(44, 243, 255, 0.045) 26px,
+    rgba(44, 243, 255, 0.045) 28px
+  );
+  opacity: 0;
+  animation: speedlinePulse 4.6s ease-out 0.65s forwards;
+}
+
+@keyframes speedlinePulse {
+  0% { opacity: 0; transform: translateX(-24px); }
+  12% { opacity: 1; }
+  85% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateX(24px); }
+}
+
+.intro-alert {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 18px;
+  border: 1px solid rgba(255, 53, 72, 0.65);
+  background: rgba(18, 6, 12, 0.82);
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(9px, 1.5vw, 13px);
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  color: #ff6b7c;
+  white-space: nowrap;
+  opacity: 0;
+  animation: introAlertIn 2.1s ease-out 0.12s forwards;
+}
+
+@keyframes introAlertIn {
+  0% { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
+  18% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -6px); }
+}
+
+/* Energy slashes behind Bill (red) & Lance (blue) */
+.intro-slash {
+  position: absolute;
+  top: 22%;
+  width: 52%;
+  height: 56%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-slash-bill {
+  left: 0;
+  background: linear-gradient(108deg, transparent 10%, rgba(255, 42, 66, 0.34) 48%, rgba(255, 165, 38, 0.22) 64%, transparent 82%);
+  animation: slashLeft 3.6s cubic-bezier(0.16, 1, 0.3, 1) 0.78s forwards;
+}
+
+.intro-slash-lance {
+  right: 0;
+  background: linear-gradient(-108deg, transparent 10%, rgba(59, 130, 246, 0.36) 48%, rgba(44, 243, 255, 0.22) 64%, transparent 82%);
+  animation: slashRight 3.6s cubic-bezier(0.16, 1, 0.3, 1) 0.94s forwards;
+}
+
+@keyframes slashLeft {
+  0% { opacity: 0; transform: translateX(-35%); }
+  16% { opacity: 1; transform: translateX(0); }
+  82% { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+
+@keyframes slashRight {
+  0% { opacity: 0; transform: translateX(35%); }
+  16% { opacity: 1; transform: translateX(0); }
+  82% { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+
+/* Squad formation container */
+.intro-squad {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.intro-hero {
+  position: absolute;
+  bottom: 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.intro-hero img {
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.intro-hero-tag {
+  margin-top: 4px;
+  padding: 2px 9px;
+  border-radius: 4px;
+  background: rgba(6, 12, 22, 0.88);
+  border: 1px solid var(--hero-accent, #ffd166);
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(8px, 1.05vw, 11px);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #fff;
+  text-shadow: 0 0 10px var(--hero-accent, #ffd166);
+  white-space: nowrap;
+}
+
+/* PRIMARY FOCUS DUO: BILL RIZER & LANCE BEAN (front & center, largest!) */
+.intro-hero.bill {
+  left: 34%;
+  bottom: 8%;
+  z-index: 6;
+  animation: billEnter 4.1s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+}
+
+.intro-hero.bill img {
+  height: clamp(165px, 56vh, 390px);
+  filter: drop-shadow(0 0 22px rgba(255, 53, 72, 0.75)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.85));
+}
+
+@keyframes billEnter {
+  0% { opacity: 0; transform: translate(-110%, 10px) scale(1.16); }
+  18% { opacity: 1; transform: translate(-50%, 0) scale(1.06); }
+  46% { opacity: 1; transform: translate(-50%, 0) scale(1.04); }
+  62% { opacity: 1; transform: translate(-56%, 4px) scale(0.96); }
+  100% { opacity: 1; transform: translate(-56%, 0) scale(0.98); }
+}
+
+.intro-hero.lance {
+  left: 66%;
+  bottom: 8%;
+  z-index: 6;
+  animation: lanceEnter 4.0s cubic-bezier(0.16, 1, 0.3, 1) 0.96s forwards;
+}
+
+.intro-hero.lance img {
+  height: clamp(165px, 56vh, 390px);
+  transform: scaleX(-1);
+  filter: drop-shadow(0 0 22px rgba(59, 130, 246, 0.78)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.85));
+}
+
+@keyframes lanceEnter {
+  0% { opacity: 0; transform: translate(60%, 10px) scale(1.16); }
+  18% { opacity: 1; transform: translate(-50%, 0) scale(1.06); }
+  44% { opacity: 1; transform: translate(-50%, 0) scale(1.04); }
+  60% { opacity: 1; transform: translate(-44%, 4px) scale(0.96); }
+  100% { opacity: 1; transform: translate(-44%, 0) scale(0.98); }
+}
+
+/* FLANKING 4 HEROES (enter in staggered V-formation at 2.35s - 3.1s) */
+.intro-hero.flank img {
+  height: clamp(130px, 44vh, 305px);
+}
+
+.intro-hero.stanley {
+  left: 11%;
+  bottom: 13%;
+  z-index: 3;
+  animation: flankLeftIn 2.6s cubic-bezier(0.16, 1, 0.3, 1) 2.35s forwards;
+}
+
+.intro-hero.stanley img {
+  filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.7)) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.8));
+}
+
+.intro-hero.ariana {
+  left: 23%;
+  bottom: 11%;
+  z-index: 4;
+  animation: flankLeftIn 2.45s cubic-bezier(0.16, 1, 0.3, 1) 2.55s forwards;
+}
+
+.intro-hero.ariana img {
+  filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.7)) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.8));
+}
+
+.intro-hero.lucia {
+  left: 77%;
+  bottom: 11%;
+  z-index: 4;
+  animation: flankRightIn 2.25s cubic-bezier(0.16, 1, 0.3, 1) 2.75s forwards;
+}
+
+.intro-hero.lucia img {
+  transform: scaleX(-1);
+  filter: drop-shadow(0 0 18px rgba(44, 243, 255, 0.72)) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.8));
+}
+
+.intro-hero.probotector {
+  left: 89%;
+  bottom: 13%;
+  z-index: 3;
+  animation: flankRightIn 2.05s cubic-bezier(0.16, 1, 0.3, 1) 2.95s forwards;
+}
+
+.intro-hero.probotector img {
+  transform: scaleX(-1);
+  filter: drop-shadow(0 0 18px rgba(225, 29, 72, 0.75)) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.8));
+}
+
+@keyframes flankLeftIn {
+  0% { opacity: 0; transform: translate(-120%, 16px) scale(0.88); }
+  24% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes flankRightIn {
+  0% { opacity: 0; transform: translate(40%, 16px) scale(0.88); }
+  24% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* Duo callout caption (0.95s - 2.35s) */
+.intro-duo-caption {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(10px, 1.4vw, 14px);
+  font-weight: 900;
+  letter-spacing: 0.28em;
+  color: #ffd166;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
+  white-space: nowrap;
+  opacity: 0;
+  animation: duoCaption 1.6s ease-out 0.95s forwards;
+}
+
+@keyframes duoCaption {
+  0% { opacity: 0; transform: translate(-50%, 8px); }
+  20% { opacity: 1; transform: translate(-50%, 0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Impact flash & Logo Slam (3.85s - 5.1s) */
+.intro-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 240, 190, 0.92), rgba(255, 70, 40, 0.35), transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8;
+  animation: introFlashPop 0.65s ease-out 3.82s forwards;
+}
+
+@keyframes introFlashPop {
+  0% { opacity: 0; }
+  18% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+.intro-logo-slam {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 9;
+  opacity: 0;
+  pointer-events: none;
+  animation: logoSlamIn 1.25s cubic-bezier(0.16, 1, 0.3, 1) 3.85s forwards;
+}
+
+.intro-logo-slam .logo-main {
+  font-size: clamp(36px, 7.2vw, 86px);
+}
+
+.intro-logo-slam .logo-sub {
+  font-size: clamp(11px, 1.8vw, 22px);
+  margin-top: 4px;
+}
+
+@keyframes logoSlamIn {
+  0% { opacity: 0; transform: translateX(-50%) scale(1.65); }
+  28% { opacity: 1; transform: translateX(-50%) scale(0.97); }
+  45% { opacity: 1; transform: translateX(-50%) scale(1); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+.intro-skip-hint {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  z-index: 12;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(6, 12, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(226, 232, 240, 0.85);
+}

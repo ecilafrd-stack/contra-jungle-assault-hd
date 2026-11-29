@@ -150,6 +150,7 @@ export class ContraEngine {
   private heroId: HeroId = 'bill';
   private spritePack: HdSpritePack = { heroes: {} };
   private heroPortraits: Partial<Record<HeroId, string>> = {};
+  private heroFullSprites: Partial<Record<HeroId, string>> = {};
   private konamiActive = false;
   private score = 0;
   private hiScore = Number(localStorage.getItem('contra_hd_hiscore') || '10000');
@@ -326,7 +327,10 @@ export class ContraEngine {
     // Load & chroma-key all Operation Galuga HD Hero & NPC sprites
     this.spritePack = await loadHdSpritePack();
     for (const [id, sp] of Object.entries(this.spritePack.heroes)) {
-      if (sp) this.heroPortraits[id as HeroId] = sp.portraitDataUrl;
+      if (sp) {
+        this.heroPortraits[id as HeroId] = sp.portraitDataUrl;
+        this.heroFullSprites[id as HeroId] = sp.fullBodyDataUrl;
+      }
     }
     this.applyActiveHeroVisual();
 
@@ -1499,6 +1503,7 @@ export class ContraEngine {
       phase: this.phase,
       heroId: this.heroId,
       heroPortraits: this.heroPortraits,
+      heroFullSprites: this.heroFullSprites,
       score: this.score,
       hiScore: this.hiScore,
       lives: Math.max(0, this.player.lives),

@@ -59,6 +59,7 @@ export interface HudSnapshot {
   phase: GamePhase;
   heroId: HeroId;
   heroPortraits: Partial<Record<HeroId, string>>;
+  heroFullSprites: Partial<Record<HeroId, string>>;
   score: number;
   hiScore: number;
   lives: number;

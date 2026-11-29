@@ -22,11 +22,50 @@ let konamiToastTimer: number | null = null;
 let showKonamiToast = false;
 let lastStructureKey = '';
 
+// 5.2s Operation Galuga opening intro state
+let introPlayed = false;
+let introActive = false;
+let introTimer: number | null = null;
+
+function startIntroSequence() {
+  if (introTimer) clearTimeout(introTimer);
+  introPlayed = true;
+  introActive = true;
+  vqDrawerOpen = false;
+  renderUi(true);
+  introTimer = window.setTimeout(() => {
+    finishIntroSequence();
+  }, 5200);
+}
+
+function finishIntroSequence() {
+  if (!introActive) return;
+  if (introTimer) {
+    clearTimeout(introTimer);
+    introTimer = null;
+  }
+  introActive = false;
+  renderUi(true);
+}
+
+window.addEventListener('keydown', () => {
+  if (introActive) finishIntroSequence();
+});
+
 const engine = new ContraEngine(
   mountEl,
   (snap) => {
     latestHud = snap;
     touchControls.setGameplayActive(snap.phase === 'PLAYING');
+    // Start the 5.2s intro as soon as the chroma-keyed HD full-body sprites finish loading
+    if (
+      !introPlayed &&
+      snap.phase === 'TITLE' &&
+      Object.keys(snap.heroFullSprites).length >= 2
+    ) {
+      startIntroSequence();
+      return;
+    }
     renderUi();
   },
   () => {
@@ -44,6 +83,11 @@ const touchControls = new TouchControls(shellEl, engine.getTouchInput());
 
 // Single delegated click listener on #ui-overlay — never loses clicks!
 uiEl.addEventListener('click', (e) => {
+  if (introActive) {
+    finishIntroSequence();
+    return;
+  }
+
   const target = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('button');
   if (!target) return;
 
@@ -67,7 +111,9 @@ uiEl.addEventListener('click', (e) => {
   }
 
   const action = target.dataset.action;
-  if (action === 'start') {
+  if (action === 'replay-intro') {
+    startIntroSequence();
+  } else if (action === 'start') {
     vqDrawerOpen = false;
     engine.startGame();
     renderUi(true);
@@ -117,6 +163,7 @@ function renderVisualDrawer(s: VisualSettings): string {
 
 function computeStructureKey(h: HudSnapshot, vq: VisualSettings): string {
   return [
+    introActive,
     h.phase,
     h.heroId,
     Object.keys(h.heroPortraits).length,
@@ -180,6 +227,62 @@ function renderUi(forceRebuild = false) {
     ? `<div class="konami-toast">★ KONAMI CODE ACTIVATED — 30 LIVES ★</div>`
     : '';
 
+  if (introActive && h.phase === 'TITLE') {
+    const spriteFor = (id: HeroId) =>
+      h.heroFullSprites[id] || h.heroPortraits[id] || getHeroDef(id).spritePath;
+
+    uiEl.innerHTML = `
+      <div class="intro-stage" id="intro-stage">
+        <div class="intro-bg" style="background-image: url('./assets/title-art.jpg')"></div>
+        <div class="intro-vignette"></div>
+        <div class="intro-speedlines"></div>
+
+        <div class="intro-alert">GALUGA ISLAND • RED FALCON INVASION</div>
+        <div class="intro-slash intro-slash-bill"></div>
+        <div class="intro-slash intro-slash-lance"></div>
+
+        <div class="intro-squad">
+          <!-- Flanking 4 Heroes (enter at 2.35s - 2.95s) -->
+          <div class="intro-hero flank stanley" style="--hero-accent:#f59e0b">
+            <img src="${spriteFor('stanley')}" alt="Lt. Ironside" />
+            <div class="intro-hero-tag">LT. IRONSIDE</div>
+          </div>
+          <div class="intro-hero flank ariana" style="--hero-accent:#10b981">
+            <img src="${spriteFor('ariana')}" alt="Ariana" />
+            <div class="intro-hero-tag">ARIANA</div>
+          </div>
+          <div class="intro-hero flank lucia" style="--hero-accent:#2cf3ff">
+            <img src="${spriteFor('lucia')}" alt="Lucia" />
+            <div class="intro-hero-tag">LUCIA</div>
+          </div>
+          <div class="intro-hero flank probotector" style="--hero-accent:#e11d48">
+            <img src="${spriteFor('probotector')}" alt="Probotector" />
+            <div class="intro-hero-tag">PROBOTECTOR</div>
+          </div>
+
+          <!-- Center Spotlight Duo: Bill Rizer & Lance Bean (enter at 0.8s & 0.96s) -->
+          <div class="intro-hero bill" style="--hero-accent:#ff3548">
+            <img src="${spriteFor('bill')}" alt="Bill Rizer" />
+            <div class="intro-hero-tag">BILL RIZER</div>
+          </div>
+          <div class="intro-hero lance" style="--hero-accent:#3b82f6">
+            <img src="${spriteFor('lance')}" alt="Lance Bean" />
+            <div class="intro-hero-tag">LANCE BEAN</div>
+          </div>
+        </div>
+
+        <div class="intro-duo-caption">CONTRA STRIKE FORCE • BILL &amp; LANCE</div>
+        <div class="intro-flash"></div>
+        <div class="intro-logo-slam">
+          <div class="logo-main">CONTRA</div>
+          <div class="logo-sub">JUNGLE ASSAULT HD</div>
+        </div>
+        <div class="intro-skip-hint">TAP / ANY KEY TO SKIP ▸</div>
+      </div>
+    `;
+    return;
+  }
+
   if (h.phase === 'TITLE') {
     const activeHero = getHeroDef(h.heroId);
     const heroCardsHtml = HERO_ROSTER.map((hero) => {
@@ -200,6 +303,7 @@ function renderUi(forceRebuild = false) {
         <div class="title-top-row">
           <div class="edition-pill">OPERATION GALUGA HD ROSTER • WEBGL 60+ FPS</div>
           <div class="hud-actions">
+            <button class="icon-btn" data-action="replay-intro">▶ INTRO</button>
             <button class="icon-btn ${vqDrawerOpen ? 'active' : ''}" data-action="toggle-vq">⚙ VISUALS</button>
             <button class="icon-btn" data-action="toggle-mute">${h.muted ? '🔇 MUTED' : '🔊 AUDIO'}</button>
           </div>

@@ -4,6 +4,7 @@ import { HERO_ROSTER, HeroId } from './heroes';
 export interface ProcessedSprite {
   texture: Texture;
   portraitDataUrl: string;
+  fullBodyDataUrl: string;
   width: number;
   height: number;
 }
@@ -180,6 +181,7 @@ async function processChromaKeySprite(url: string, maxHeight = 320): Promise<Pro
   return {
     texture: Texture.from(cropped),
     portraitDataUrl: port.toDataURL('image/png'),
+    fullBodyDataUrl: cropped.toDataURL('image/png'),
     width: cropW,
     height: cropH,
   };
