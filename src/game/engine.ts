@@ -1330,8 +1330,8 @@ export class ContraEngine {
             }
           }
 
-          // Crimson Alien Core
-          if (Math.hypot(pr.x - (b.x + 68), pr.y - 485) < 42 + pr.radius) {
+          // Crimson Alien Core (y=512, generous 54px radius so ground & platform fire both hit!)
+          if (Math.hypot(pr.x - (b.x + 68), pr.y - 512) < 54 + pr.radius) {
             b.coreHp = Math.max(0, b.coreHp - pr.damage);
             b.coreFlash = 0.07;
             this.vfx.spawnImpactSparks(pr.x, pr.y, 0xff3b54, 8);
@@ -1340,7 +1340,7 @@ export class ContraEngine {
               b.dead = true;
               b.deathTimer = 2.6;
               this.hitStopTimer = 0.08;
-              this.vfx.spawnExplosion(b.x + 68, 485, 2.2, 0xff3b54);
+              this.vfx.spawnExplosion(b.x + 68, 512, 2.2, 0xff3b54);
               this.audio.playExplosion(1.5);
               this.addShake(14, 0.5);
             }

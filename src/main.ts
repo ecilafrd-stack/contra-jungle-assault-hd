@@ -376,6 +376,9 @@ function renderUi(forceRebuild = false) {
 
   const bossBarHtml = h.bossActive
     ? `
+      <div class="boss-tip-banner">
+        ⚠ BREACH TIP: 射击墙底发光红色核心即可摧毁要塞通关！（可先击毁上方双炮台）
+      </div>
       <div class="boss-bar-wrap">
         <div class="boss-bar-header">
           <span>FORTRESS DEFENSE WALL — ALIEN CORE</span>

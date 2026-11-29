@@ -1035,8 +1035,8 @@ export class DefenseWallBossVisual {
     this.coreGlow.tint = 0xff2238;
     this.coreGlow.blendMode = 'add';
     this.coreGlow.x = 68;
-    this.coreGlow.y = 485;
-    this.coreGlow.scale.set(2.2);
+    this.coreGlow.y = 512;
+    this.coreGlow.scale.set(2.35);
     this.container.addChild(this.coreGlow);
   }
 
@@ -1089,39 +1089,53 @@ export class DefenseWallBossVisual {
     this.drawCannon(g, 32, 305, params.leftAim, params.leftCannonAlive, params.leftCannonFlash);
     this.drawCannon(g, 118, 285, params.rightAim, params.rightCannonAlive, params.rightCannonFlash);
 
-    // Armored Core Chamber Housing (x=68, y=485)
-    g.roundRect(22, 430, 96, 110, 14);
+    // Armored Core Chamber Housing (x=68, y=512 — easily hittable from ground & platforms!)
+    g.roundRect(18, 452, 102, 118, 14);
     g.fill({ color: 0x0b101a });
     g.stroke({ width: 4, color: 0x5c7394 });
 
     if (!params.dead) {
       const pulse = 1 + Math.sin(params.time * (6 + (1 - params.hpRatio) * 14)) * 0.12;
-      const coreR = 34 * pulse;
+      const coreR = 38 * pulse;
 
       // Pulsing bio-mechanical Alien Core
-      g.circle(68, 485, coreR);
+      g.circle(68, 512, coreR);
       g.fill({ color: params.coreFlash ? 0xffffff : 0xc9142b });
-      g.circle(68, 485, coreR * 0.68);
+      g.circle(68, 512, coreR * 0.68);
       g.fill({ color: params.coreFlash ? 0xffffff : 0xff3b54 });
-      g.circle(62, 478, coreR * 0.28);
+      g.circle(62, 504, coreR * 0.28);
       g.fill({ color: 0xffe394 });
+
+      // Animated Tactical Target Reticle on Weak Point
+      const retR = 46 + Math.sin(params.time * 8) * 4;
+      g.circle(68, 512, retR);
+      g.stroke({ width: 2.2, color: 0xffd166, alpha: 0.75 });
+      g.moveTo(68 - retR - 8, 512);
+      g.lineTo(68 - retR + 6, 512);
+      g.moveTo(68 + retR - 6, 512);
+      g.lineTo(68 + retR + 8, 512);
+      g.moveTo(68, 512 - retR - 8);
+      g.lineTo(68, 512 - retR + 6);
+      g.moveTo(68, 512 + retR - 6);
+      g.lineTo(68, 512 + retR + 8);
+      g.stroke({ width: 2.4, color: 0xffd166, alpha: 0.9 });
 
       // Damage cracks on core when below 60% HP
       if (params.hpRatio < 0.6) {
-        g.moveTo(46, 466);
-        g.lineTo(68, 485);
-        g.lineTo(86, 474);
-        g.moveTo(68, 485);
-        g.lineTo(54, 512);
+        g.moveTo(46, 492);
+        g.lineTo(68, 512);
+        g.lineTo(86, 500);
+        g.moveTo(68, 512);
+        g.lineTo(54, 538);
         g.stroke({ width: 2.5, color: 0xfff5c2 });
       }
 
       this.coreGlow.visible = true;
-      this.coreGlow.alpha = 0.55 + Math.sin(params.time * 9) * 0.2;
-      this.coreGlow.scale.set(2.0 * pulse);
+      this.coreGlow.alpha = 0.58 + Math.sin(params.time * 9) * 0.22;
+      this.coreGlow.scale.set(2.15 * pulse);
     } else {
       // Destroyed smoking crater
-      g.circle(68, 485, 38);
+      g.circle(68, 512, 42);
       g.fill({ color: 0x05070c });
       this.coreGlow.visible = false;
     }
