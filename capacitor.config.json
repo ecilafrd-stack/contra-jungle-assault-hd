@@ -1,0 +1,9 @@
+{
+  "appId": "com.contrahd.jungleassault",
+  "appName": "Contra Jungle Assault HD",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#050912",
+    "allowMixedContent": true
+  }
+}
